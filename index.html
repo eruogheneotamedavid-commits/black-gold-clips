@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLACK GOLD CLIPS</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #292929;
+}
+.logo { color: #e8b84b; font-size: 23px; font-weight: bold; }
+nav a { color: white; text-decoration: none; margin-left: 18px; }
+.hero {
+  padding: 75px 7%;
+  text-align: center;
+  background: linear-gradient(135deg,#17130a,#090909);
+}
+.hero h1 { font-size: 42px; margin-bottom: 12px; }
+.gold { color: #e8b84b; }
+.hero p { color: #aaa; }
+.search {
+  margin-top: 25px;
+  padding: 15px;
+  width: min(450px,90%);
+  border: 1px solid #e8b84b;
+  border-radius: 8px;
+  background: #151515;
+  color: white;
+}
+main { padding: 35px 7%; }
+.categories { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+button {
+  background: #e8b84b;
+  border: 0;
+  padding: 11px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+button.active { background: white; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+.card {
+  background: #171717;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.preview {
+  height: 145px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#292216,#111);
+  color: #e8b84b;
+  font-size: 35px;
+}
+.info { padding: 16px; }
+.info p { color: #999; font-size: 14px; }
+.info button { width: 100%; }
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #888;
+  border-top: 1px solid #292929;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BLACK GOLD CLIPS</div>
+  <nav><a href="#clips">Explore</a></nav>
+</header>
+
+<section class="hero">
+  <h1>Find Your Next <span class="gold">Edit.</span></h1>
+  <p>Editing resources for creators, all in one place.</p>
+  <input class="search" id="search"
+    placeholder="Search editing resources..."
+    oninput="filterClips()">
+</section>
+
+<main id="clips">
+  <h2>Explore Resources</h2>
+  <div class="categories">
+    <button class="active" onclick="choose('All',this)">All</button>
+    <button onclick="choose('Football',this)">Football</button>
+    <button onclick="choose('Anime',this)">Anime</button>
+    <button onclick="choose('Overlays',this)">Overlays</button>
+    <button onclick="choose('Backgrounds',this)">Backgrounds</button>
+  </div>
+
+  <div class="grid" id="grid">
+    <div class="card" data-category="Football">
+      <div class="preview">⚽</div>
+      <div class="info">
+        <h3>Football Resources</h3>
+        <p>Original and licensed football footage.</p>
+        <button onclick="alert('Football resources coming soon!')">Coming soon</button>
+      </div>
+    </div>
+
+    <div class="card" data-category="Anime">
+      <div class="preview">🎌</div>
+      <div class="info">
+        <h3>Anime Resources</h3>
+        <p>Creator-submitted and licensed anime-inspired resources.</p>
+        <button onclick="alert('Anime resources coming soon!')">Coming soon</button>
+      </div>
+    </div>
+
+    <div class="card" data-category="Overlays">
+      <div class="preview">✨</div>
+      <div class="info">
+        <h3>Editing Overlays</h3>
+        <p>Original effects and overlay resources.</p>
+        <button onclick="alert('Overlays coming soon!')">Coming soon</button>
+      </div>
+    </div>
+
+    <div class="card" data-category="Backgrounds">
+      <div class="preview">🌌</div>
+      <div class="info">
+        <h3>Backgrounds</h3>
+        <p>Original backgrounds for your next project.</p>
+        <button onclick="alert('Backgrounds coming soon!')">Coming soon</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2026 BLACK GOLD CLIPS. Built for creators.
+</footer>
+
+<script>
+let category = 'All';
+
+function choose(value, button) {
+  category = value;
+  document.querySelectorAll('.categories button')
+    .forEach(b => b.classList.remove('active'));
+  button.classList.add('active');
+  filterClips();
+}
+
+function filterClips() {
+  const search = document.getElementById('search')
+    .value.toLowerCase();
+
+  document.querySelectorAll('.card').forEach(card => {
+    const matchesCategory =
+      category === 'All' || card.dataset.category === category;
+    const matchesSearch =
+      card.innerText.toLowerCase().includes(search);
+
+    card.style.display =
+      matchesCategory && matchesSearch ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
